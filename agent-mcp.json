@@ -1,0 +1,7 @@
+{
+  "available": false,
+  "front_man": "secondyes_guide",
+  "network": "secondyes",
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "reason": "No public MCP facade is hosted for this deployment. The site is static files plus a sandbox Worker API under /api, which is not an MCP endpoint; a public MCP facade requires an application host."
+}

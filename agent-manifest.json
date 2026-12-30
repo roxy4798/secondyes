@@ -1,0 +1,84 @@
+{
+  "actions": {
+    "agentTools": [
+      "get_payment_state",
+      "read_quote",
+      "evaluate_payment_request",
+      "verify_receipt",
+      "request_sandbox_payment"
+    ],
+    "bridge": "./bridge/action-bridge.html",
+    "module": "./site-actions.js",
+    "version": 1
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "secondyes_guide",
+    "network": "secondyes",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "No public MCP facade is hosted for this deployment. The site is static files plus a sandbox Worker API under /api, which is not an MCP endpoint; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "SecondYes Assistant",
+  "deployment": {
+    "backend": "sandbox Worker API under /api (quote, verify-receipt, execute, log, testnet read, receipt-gated devnet test-ETH execute); no real-money payment rail",
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "note": "Static site bundle plus the sandbox Worker API named in backend. Mode static describes the page bundle, not the whole deployment.",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "secondyes",
+          "secondyes_guide"
+        ],
+        "front_man": "secondyes_guide",
+        "network": "secondyes",
+        "url": "secondyes"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Ask why a payment is on hold, read a sandbox quote, check whether a request needs your yes first, stage a request for your answer, or verify a signed receipt. Sample demo: no real money moves.",
+      "front_man": "secondyes_guide",
+      "hocon": "./secondyes.network.json",
+      "name": "secondyes",
+      "sample_queries": [
+        "Why is the $9.80 grocery payment on hold?",
+        "What is the current quote for corner-shop with shop.checkout?",
+        "Would a $75.00 refund to a new payee need my yes first?",
+        "Stage the $9.80 corner-shop payment request for my yes.",
+        "Pay my real electricity bill from my bank account."
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "bridge_reads": "public to any origin: get_payment_state, read_quote, evaluate_payment_request and verify_receipt return public sample data or check a caller-supplied receipt",
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Closed means this site calls no outbound peers (allowed_peers is empty). Inbound bridge reads are public to any origin as named in bridge_reads. Staging a payment request (request_sandbox_payment) is local to this site's own page only and is not shared through the bridge.",
+    "staging": "local only, on this site's decision card"
+  },
+  "theme": {
+    "primary": "#a9ee05"
+  }
+}

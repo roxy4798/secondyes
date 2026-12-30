@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "secondyes",
+        "secondyes_guide"
+      ],
+      "front_man": "secondyes_guide",
+      "network": "secondyes",
+      "url": "secondyes"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
